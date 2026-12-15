@@ -1,18 +1,17 @@
-
 [
     {
         "id": 1,
-        "name": "Alice",
-        "role": "Pyhton Developer"
+        "name": "MainBranch",
+        "role": "Backend Developer"
     },
     {
         "id": 2,
-        "name": "Bob",
+        "name": "Rahul",
         "role": "DevOps Engineer"
     },
     {
         "id": 3,
-        "name": "Charlie",
-        "role": "Tester"
+        "name": "Arun",
+        "role": "Flask Developer"
     }
 ]
