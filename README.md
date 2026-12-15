@@ -115,3 +115,11 @@ The following tests were completed:
 The project successfully demonstrates Flask routing, JSON file handling, HTML form processing, input validation, MongoDB Atlas connectivity, and database insertion.
 
 Git Repo Link: https://github.com/Noor-git-01/Tutedude_DevOps_Repo.git
+
+## Git Assignment - Task 1
+
+- Created GitHub repository.
+- Configured SSH connection.
+- Cloned and configured the project.
+- Created username branch: Noorulla.
+- Pushed Noorulla branch to GitHub.
