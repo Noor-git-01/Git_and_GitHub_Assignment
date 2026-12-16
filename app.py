@@ -91,6 +91,10 @@ def submit():
 def success():
     return render_template("success.html")
 
+# TASK 3: Display To-Do form
+@app.route("/todo", methods=["GET"])
+def todo():
+    return render_template("todo.html")
 # TASK 3: Save To-Do item in MongoDB
 @app.route("/submittodoitem", methods=["POST"])
 def submit_todo_item():
