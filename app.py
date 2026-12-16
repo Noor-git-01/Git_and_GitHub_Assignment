@@ -81,6 +81,10 @@ def submit():
 def success():
     return render_template("success.html")
 
+# TASK 3: Display To-Do form
+@app.route("/todo", methods=["GET"])
+def todo():
+    return render_template("todo.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
