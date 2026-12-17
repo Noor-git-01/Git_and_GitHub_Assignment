@@ -1,5 +1,6 @@
 import os
 import json
+import certifi
 
 from pathlib import Path
 from flask import Flask, jsonify, render_template, request, redirect, url_for
@@ -14,7 +15,16 @@ app = Flask(__name__)
 
 # Connect to MongoDB Atlas
 mongo_uri = os.getenv("MONGO_URI")
-client = MongoClient(mongo_uri, serverSelectionTimeoutMS=5000)
+
+if not mongo_uri:
+    raise ValueError("MONGO_URI not found")
+
+client = MongoClient(
+    mongo_uri,
+    tls=True,
+    tlsCAFile=certifi.where(),
+    serverSelectionTimeoutMS=15000
+)
 
 db = client["flask_assignment"]
 collection = db["submissions"]
@@ -85,6 +95,28 @@ def success():
 @app.route("/todo", methods=["GET"])
 def todo():
     return render_template("todo.html")
+# TASK 3: Save To-Do item in MongoDB
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo_item():
+    item_name = request.form.get("itemName", "").strip()
+    item_description = request.form.get("itemDescription", "").strip()
+
+    if not item_name or not item_description:
+        return "Please fill in all fields.", 400
+
+    try:
+        todo_item = {
+            "itemName": item_name,
+            "itemDescription": item_description
+        }
+
+        collection.insert_one(todo_item)
+
+        return "To-Do item submitted successfully!"
+
+    except Exception as e:
+        print("MongoDB error:", e)
+        return "Unable to save To-Do item.", 500
 
 if __name__ == "__main__":
     app.run(debug=True)
